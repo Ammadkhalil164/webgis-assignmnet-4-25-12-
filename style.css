@@ -1,0 +1,25 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, Arial, sans-serif; color: #111; height: 100vh; display: flex; flex-direction: column; }
+header { padding: 12px 20px; border-bottom: 2px solid #111; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1rem; margin-bottom: 8px; }
+p { font-size: .9rem; line-height: 1.5; margin-bottom: 6px; }
+main { flex: 1; display: flex; min-height: 0; }
+#map { flex: 1; }
+aside { width: 340px; overflow-y: auto; border-left: 2px solid #111; }
+aside section, footer { padding: 14px 16px; border-bottom: 1px solid #ccc; }
+.stats { display: flex; gap: 10px; }
+.stats div { flex: 1; border: 1px solid #111; padding: 8px; text-align: center; }
+.stats strong { display: block; font-size: 1.5rem; }
+.stats span, label, footer { font-size: .8rem; }
+#legend { list-style: none; margin-bottom: 10px; }
+#legend li { font-size: .85rem; margin-bottom: 5px; }
+#legend i { display: inline-block; width: 14px; height: 14px; border: 1px solid #555; margin-right: 8px; vertical-align: middle; }
+input[type=range] { width: 100%; accent-color: #111; }
+#warning { border: 1px solid #111; padding: 8px; margin-top: 8px; }
+@media (max-width: 760px) {
+  body { height: auto; }
+  main { flex-direction: column; }
+  #map { flex: none; height: 65vh; }
+  aside { width: 100%; border-left: 0; }
+}

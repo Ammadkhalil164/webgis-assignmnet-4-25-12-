@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indus River NDVI Web Map</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Riverine Vegetation Mapping of the Indus River</h1>
+    <p>NDVI from Sentinel-2, Guddu Barrage to Sukkur, October to November 2026</p>
+  </header>
+
+  <main>
+    <div id="map"></div>
+    <aside>
+      <section class="stats">
+        <div><strong>0.311</strong><span>Mean NDVI</span></div>
+        <div><strong>55</strong><span>Images used</span></div>
+      </section>
+
+      <section>
+        <h2>Legend</h2>
+        <ul id="legend"></ul>
+        <label for="opacity">NDVI layer opacity</label>
+        <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.85">
+        <p id="warning" hidden></p>
+      </section>
+
+      <section>
+        <h2>Area by class (sq km)</h2>
+        <canvas id="chart" height="220"></canvas>
+      </section>
+
+      <section>
+        <h2>Interpretation</h2>
+        <p>About 66.5% of the non-water area has NDVI of 0.2 or more. Dense vegetation covers 472.6 sq km, mostly away from the active channel. Sandbars and land beside the river show low values.</p>
+        <p>NDVI measures greenness, so it cannot separate riverine forest from crops.</p>
+      </section>
+
+      <section>
+        <h2>Method</h2>
+        <p>Cloud-masked Sentinel-2 median composite processed in Google Earth Engine. NDVI = (B8 - B4) / (B8 + B4). Study area is an 8 km buffer around a hand-drawn river line.</p>
+      </section>
+
+      <footer>Ammad Khalil, CIIT/FA23-BRG-014/ISB<br>Web GIS Applications (MET418)</footer>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+  <script src="https://unpkg.com/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
